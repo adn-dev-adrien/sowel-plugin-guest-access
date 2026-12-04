@@ -217,7 +217,9 @@ Sowel and the guests a page of their own, and treats guestFlow as one optional s
     staying confirmed, because the same gesture closes the gate behind you. A keyboard equivalent
     remains. A failure note replaces the previous one rather than stacking, and a new press clears it.
 21. **Sharing is a feature, not an abuse**: the family arrives in two cars. The page shares the link
-    through the phone's own apps, or copies it.
+    through the phone's own apps, or copies it. Since v1.5.1 the control is the standard share icon (three
+    linked circles) at the top right of the page, labelled « Partager l'accès » for screen readers, as in
+    guestFlow's « Mon séjour ».
 22. **No hard device cap.** A cap would lock a legitimate brother-in-law out at 23 h. Past six phones
     the owner gets an alarm — information, never a block.
 23. French by default, English when the phone asks for it.

@@ -123,6 +123,7 @@ export function guestHtml(lang: Lang, openingLabel: string | null = null): strin
 <body>
 <main>
   <header>
+    <button id="share" class="icon" type="button" aria-label="${t.share}" title="${t.share}" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button>
     <h1 id="who">${title}</h1>
     <p id="sub"></p>
   </header>
@@ -141,7 +142,6 @@ export function guestHtml(lang: Lang, openingLabel: string | null = null): strin
   <section id="act" hidden>
     <p class="caption">${t.caption}</p>
     <div id="slides"></div>
-    <button id="share" class="ghost" hidden>${t.share}</button>
   </section>
 
   <template id="slide">
@@ -200,7 +200,14 @@ body {
   font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 main { width: 100%; max-width: 420px; }
-header { text-align: center; margin-bottom: 28px; }
+header { position: relative; text-align: center; margin-bottom: 28px; padding: 0 48px; }
+/* The standard share glyph, top right like every app: a link to hand over, not an action of the page. */
+button.icon {
+  position: absolute; top: -6px; right: 0; width: 44px; height: 44px; min-height: 44px; padding: 0;
+  display: grid; place-items: center; background: transparent; color: var(--muted); border-radius: 50%;
+}
+button.icon:hover, button.icon:focus-visible { color: var(--fg); }
+button.icon[hidden] { display: none; }
 h1 { font-size: 24px; margin: 0 0 4px; font-weight: 600; }
 #sub { margin: 0; color: var(--muted); font-size: 14px; }
 .intro { color: var(--muted); font-size: 14px; text-align: center; }
